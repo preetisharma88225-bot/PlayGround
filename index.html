@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#071016">
+  <title>APEX / Drift Circuit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="3D drift racing game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Apex home"><span class="brand-mark">A</span><span>APEX<span class="brand-slash"> / </span><b>DRIFT CIRCUIT</b></span></a>
+      <div class="event"><span class="live-dot"></span><span>ARCTIC RUN</span><i>•</i><span>ROUND 01 / 04</span></div>
+      <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Toggle sound">♪ <span>SOUND ON</span></button>
+    </header>
+    <section class="race-hud" aria-label="Race status">
+      <div class="race-card glass">
+        <div class="eyebrow"><span class="tiny-square"></span> CIRCUIT RACE</div>
+        <div class="position"><span id="position">01</span><span class="position-slash">/</span><small>04</small></div>
+        <div class="race-divider"></div>
+        <div class="race-stats"><div><label>LAP</label><strong><span id="lap">01</span><em> / 03</em></strong></div><div><label>BEST</label><strong id="bestLap">--:--.---</strong></div></div>
+        <div class="lap-progress"><span id="lapFill"></span></div>
+      </div>
+      <div class="next-gate glass"><span class="gate-icon">↗</span><div><small>NEXT CHECKPOINT</small><strong id="checkpoint">01 <i>/ 08</i></strong></div><div class="gate-count" id="gateDistance">124<span>m</span></div></div>
+    </section>
+    <section class="speed-cluster" aria-label="Speed">
+      <div class="speed-copy"><div class="speed-number" id="speed">000</div><div class="speed-unit">KM/H</div></div>
+      <div class="speed-meter"><div class="meter-ticks" id="meterTicks"></div><div class="meter-track"><div class="meter-fill" id="meterFill"></div><div class="meter-glow"></div></div><div class="meter-labels"><span>0</span><span>500</span><span>1000</span></div></div>
+      <div class="gear"><small>GEAR</small><strong id="gear">1</strong><span class="gear-auto">AUTO</span></div>
+    </section>
+    <div class="drift-score glass" id="driftScore"><span class="drift-icon">↻</span><div><small>DRIFT SCORE</small><strong id="score">000000</strong></div><span class="combo" id="combo">x1.0</span></div>
+    <div class="nitro-widget glass"><div class="nitro-top"><span><i class="bolt">ϟ</i> NITRO</span><strong id="nitroPct">100<span>%</span></strong></div><div class="nitro-bar"><span id="nitroFill"></span></div><div class="nitro-hint">HOLD <b>SPACE</b></div></div>
+    <div class="race-time glass"><small>RACE TIME</small><strong id="timer">00:00.000</strong><div><span class="race-dot"></span> IN PROGRESS</div></div>
+    <div class="minimap glass"><div class="mini-label">TRACK MAP <span>● YOU</span></div><canvas id="map" width="156" height="106"></canvas></div>
+    <div class="toast" id="toast"><span>●</span> <b>DRIVE THROUGH THE GATES</b><i>ARROWS / WASD TO STEER</i></div>
+    <div class="pause-layer hidden" id="pauseLayer"><div class="pause-card glass"><span class="eyebrow">PIT LANE</span><h2>RACE <em>PAUSED</em></h2><p>Your line is still waiting.</p><button id="resumeBtn" class="primary-btn">RESUME RACE <span>↗</span></button><button id="restartBtn" class="text-btn">RESTART EVENT</button></div></div>
+    <div class="finish-layer hidden" id="finishLayer"><div class="finish-card glass"><span class="eyebrow">CHECKERED FLAG</span><h2 id="finishTitle">RACE <em>COMPLETE</em></h2><div class="finish-time" id="finishTime">00:00.000</div><p id="finishCopy">A clean run. Put another lap on the board.</p><button id="againBtn" class="primary-btn">RACE AGAIN <span>↗</span></button></div></div>
+    <footer class="bottom-ui"><div class="controls-legend"><span class="keycap">←</span><span class="keycap">→</span><span>STEER</span><span class="legend-gap"></span><span class="keycap wide">SHIFT</span><span>DRIFT</span><span class="legend-gap"></span><span class="keycap wide">SPACE</span><span>NITRO</span><span class="legend-gap"></span><span class="keycap">P</span><span>PAUSE</span></div><div class="car-name"><span class="car-swatch"></span> KESTREL <b>GT-RS</b></div></footer>
+    <div class="touch-controls" aria-label="Touch driving controls"><button data-control="left" aria-label="Steer left">‹</button><button data-control="drift" aria-label="Drift">DRIFT</button><button data-control="right" aria-label="Steer right">›</button><button data-control="nitro" aria-label="Nitro">ϟ</button></div>
+    <div class="loading" id="loading"><div class="loading-mark">A</div><span>BUILDING YOUR CIRCUIT</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
