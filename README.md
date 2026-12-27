@@ -16,3 +16,7 @@
 - 👤 [Explore the creator's projects](https://go.ondev.store/preetisharma88225-bot).
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
+
+## FIFA World Cup 2 — Final Strike
+
+A responsive penalty shootout game. Click **Take the pitch**, tap or click inside the goal to aim, adjust shot power, and press **Shoot** (or Space). Score as many as you can in five attempts. Sound effects can be toggled with the music button.
