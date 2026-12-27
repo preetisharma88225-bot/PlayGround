@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#071a21" />
+  <title>Wildbound — A Tiny Pal Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div id="game-canvas"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wildbound home"><span class="brand-mark">✦</span><span>WILDBOUND</span></a>
+      <div class="chapter"><span class="chapter-dot"></span> THE SUNLIT MEADOW <span class="chapter-divider">/</span> DAY 01</div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound"><span>♫</span></button>
+    </header>
+    <section class="mission-card">
+      <div class="mission-top"><span class="eyebrow">FIELD JOURNAL <span>01</span></span><span class="quest-icon">✧</span></div>
+      <h1>A new kind<br>of <em>friendship.</em></h1>
+      <p>Meet the wild little spirits of this island. A good throw and a little patience go a long way.</p>
+      <div class="quest-progress"><div class="progress-icon">◈</div><div class="progress-copy"><strong id="quest-count">Find 3 wild pals</strong><span>Explore the meadow and make a friend</span></div><span class="progress-value" id="progress-value">0 / 3</span></div>
+    </section>
+    <div class="status-card"><div class="status-label"><span>YOUR VITALS</span><span>LV. 01</span></div><div class="vital"><span class="vital-icon heart">♥</span><div class="meter"><span class="meter-fill health-fill"></span></div><span class="vital-number">100</span></div><div class="vital"><span class="vital-icon energy">✦</span><div class="meter"><span class="meter-fill energy-fill" id="energy-fill"></span></div><span class="vital-number" id="energy-number">100</span></div></div>
+    <div class="compass"><span class="compass-n">N</span><span class="compass-needle">▲</span><span class="compass-ring"></span></div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="interaction" id="interaction"><span class="keycap">E</span><span id="interaction-text">Make a friend</span></div>
+    <div class="center-message" id="center-message"><div class="success-sparkle">✦</div><div class="success-label">FIELD JOURNAL UPDATED</div><h2>Friends found.</h2><p>Your adventure is just getting started.</p><button id="continue-button">KEEP EXPLORING <span>→</span></button></div>
+    <div class="bottom-bar"><div class="controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <small>MOVE</small></span><span><kbd>SPACE</kbd> <small>JUMP</small></span><span><kbd>E</kbd> <small>MAKE FRIEND</small></span><span><kbd>DRAG</kbd> <small>LOOK AROUND</small></span></div><div class="island-label"><span class="island-pin">⌖</span><span>WHISPERWIND ISLAND</span><i></i></div></div>
+    <div class="mobile-controls" id="mobile-controls"><div class="touch-pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><div class="touch-actions"><button id="touch-jump">JUMP</button><button id="touch-interact">FRIEND</button></div></div>
+    <div class="hint" id="hint"><span class="hint-sparkle">✦</span> <span>There's a little spark nearby…</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
